@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victory Scents | Premium Fragrances</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fcfcfc; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .hero-bg {
+            /* ----------------------------------------------------------- */
+            /* INSTRUCCIÓN VITAL PARA EL FONDO:                             */
+            /* Cambia 'TU_IMAGEN_AQUI.jpg' por el nombre exacto de tu      */
+            /* archivo de imagen (ejemplo: 'banner.png') y asegúrate      */
+            /* de que la imagen esté en la misma carpeta que este archivo HTML. */
+            /* ----------------------------------------------------------- */
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), 
+                              url('d991998c-28a6-4329-bf28-feda18a44876.jpg'); 
+            /* ----------------------------------------------------------- */
+            
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efecto Parallax de lujo */
+        }
+
+        /* Sombra de texto para asegurar legibilidad sobre cualquier fondo */
+        .shadow-text {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .active-tab { background-color: black; color: white; }
+        .tab-btn { transition: all 0.3s ease; border: 1px solid #e5e7eb; }
+        .tab-btn:hover:not(.active-tab) { background-color: #f3f4f6; }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Animación suave para el carrito */
+        @keyframes slideLeft { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        .animate-slide-left { animation: slideLeft 0.4s ease-out; }
+    </style>
+</head>
+<body class="text-gray-900">
+
+    <nav class="bg-white/95 backdrop-blur-md border-b sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                <div class="w-9 h-9 bg-black flex items-center justify-center rounded shadow-lg text-white font-serif italic text-xl">V</div>
+                <span class="text-xl font-serif font-bold tracking-widest uppercase text-gray-950">Victory Scents</span>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center bg-gray-100 px-4 py-2 rounded-full border border-gray-200 shadow-inner overflow-hidden">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input type="text" id="busqueda" oninput="render()" placeholder="Buscar fragancia unisex..." class="bg-transparent border-none outline-none text-xs ml-2 w-48 text-gray-700">
+                </div>
+
+                <a href="https://www.instagram.com/victoryscence/" target="_blank" class="text-[#c5a059] hover:text-black transition duration-300 p-2 rounded-full hover:bg-gray-100">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.805.249 2.227.412.56.216.96.474 1.38.894.42.42.678.82.894 1.38.163.422.358 1.057.412 2.227.058 1.266.069 1.646.069 4.85s-.011 3.584-.069 4.85c-.054 1.17-.249 1.805-.412 2.227-.216.56-.474.96-.894 1.38-.42.42-.82.678-1.38.894-.422.163-1.057.358-2.227.412-1.266.058-1.646.069-4.85.069s-3.584-.011-4.85-.069c-1.17-.054-1.805-.249-2.227-.412-.56-.216-.96-.474-1.38-.894-.42-.42-.678-.82-.894-1.38-.163-.422-.358-1.057-.412-2.227-.058-1.266-.069-1.646-.069-4.85s.011-3.584.069-4.85c.054-1.17.249-1.805.412-2.227.216-.56.474-.96.894-1.38.42-.42.82-.678 1.38-.894.422-.163 1.057-.358 2.227-.412 1.266-.058 1.646-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-1.316.059-2.215.267-2.997.572-.81.315-1.495.735-2.179 1.42-.686.684-1.104 1.369-1.419 2.178-.306.783-.514 1.682-.572 2.997-.058 1.28-.072 1.688-.072 4.948s.014 3.667.072 4.947c.059 1.316.267 2.215.572 2.998.315.81.735 1.495 1.42 2.179.684.686 1.369 1.104 2.178 1.419.783.306 1.682.514 2.997.572 1.28.058 1.688.072 4.948.072s3.667-.014 4.947-.072c1.316-.059 2.215-.267 2.998-.572.81-.315 1.495-.735 2.179-1.42.686-.684 1.104-1.369 1.419-2.178.306-.783.514-1.682.572-2.997.058-1.28.072-1.688.072-4.948s-.014-3.667-.072-4.947c-.059-1.316-.267-2.215-.572-2.998-.315-.81-.735-1.495-1.42-2.179-.684-.686-1.369-1.104-2.178-1.419-.783-.306-1.682-.514-2.997-.572-1.28-.058-1.688-.072-4.948-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.209-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+
+                <div class="relative cursor-pointer group" onclick="abrirCarrito()">
+                    <svg class="w-7 h-7 text-gray-800 group-hover:text-black transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <span id="cartCount" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-bold border-2 border-white shadow-md">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-bg h-[60vh] flex items-center justify-center text-center text-white px-6 relative overflow-hidden">
+        <div class="max-w-2xl z-10 animate-fade-in relative">
+            <h1 class="text-5xl md:text-7xl mb-4 tracking-tight leading-tight shadow-text">Tu Victoria, Tu Aroma.</h1>
+            <p class="text-lg md:text-xl font-light opacity-95 mb-10 italic shadow-text text-gray-100">Fragancias originales y Decants unisex seleccionados para quienes no aceptan menos.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <button onclick="document.getElementById('tienda').scrollIntoView({behavior:'smooth'})" class="bg-white text-black px-12 py-4 rounded-full font-semibold uppercase text-xs tracking-widest hover:invert transition duration-300 shadow-xl">Ver Colección</button>
+            </div>
+        </div>
+        <div class="absolute inset-0 bg-black/20 z-0"></div>
+    </header>
+
+    <main id="tienda" class="max-w-7xl mx-auto p-6 md:p-12 grid grid-cols-1 lg:grid-cols-4 gap-12 relative z-10">
+        
+        <aside class="lg:col-span-1">
+            <div class="bg-white border p-8 rounded-lg shadow-sm sticky top-28 border-gray-100">
+                <h3 class="text-xs font-bold uppercase tracking-[0.2em] mb-6 text-black border-b border-gray-100 pb-2">Gestión de Stock</h3>
+                <div class="space-y-4">
+                    <input type="text" id="nombreP" placeholder="Nombre (Ej: Bleu de Chanel)" class="w-full p-3 bg-gray-50 border-gray-100 border rounded text-sm focus:bg-white focus:border-black transition outline-none text-gray-800">
+                    <input type="number" id="precioP" placeholder="Precio ($)" class="w-full p-3 bg-gray-50 border-gray-100 border rounded text-sm focus:bg-white focus:border-black transition outline-none text-gray-800">
+                    
+                    <select id="categoriaP" class="w-full p-3 bg-gray-50 border-gray-100 border rounded text-sm outline-none cursor-pointer focus:bg-white text-gray-600 focus:text-gray-950">
+                        <option value="Mujer">Línea Femenina</option>
+                        <option value="Hombre">Línea Masculina</option>
+                        <option value="Decants">Decants / Muestras</option>
+                    </select>
+
+                    <textarea id="descP" placeholder="Descripción detallada (Notas olfativas, tamaño, etc.)" class="w-full p-3 bg-gray-50 border-gray-100 border rounded text-sm outline-none focus:bg-white focus:border-black transition h-28 resize-none text-gray-700"></textarea>
+
+                    <input type="text" id="fotoLinkP" placeholder="Link de la imagen (URL)" class="w-full p-3 bg-gray-50 border-gray-100 border rounded text-[10px] outline-none focus:bg-white focus:border-black transition text-gray-500">
+
+                    <button onclick="agregarProducto()" class="w-full bg-black text-white py-4 rounded-sm text-[10px] font-bold uppercase tracking-widest hover:opacity-80 transition duration-300 shadow-md">Agregar al Catálogo</button>
+                </div>
+            </div>
+        </aside>
+
+        <section class="lg:col-span-3">
+            <div class="flex flex-wrap gap-3 mb-12 border-b border-gray-100 pb-6">
+                <button onclick="filtrar('Todos')" class="tab-btn active-tab px-6 py-2 rounded-full text-[10px] uppercase font-bold tracking-widest shadow-sm" data-cat="Todos">Todos</button>
+                <button onclick="filtrar('Mujer')" class="tab-btn bg-white px-6 py-2 rounded-full text-[10px] uppercase font-bold tracking-widest text-gray-500 hover:text-black hover:border-black shadow-sm" data-cat="Mujer">Mujer</button>
+                <button onclick="filtrar('Hombre')" class="tab-btn bg-white px-6 py-2 rounded-full text-[10px] uppercase font-bold tracking-widest text-gray-500 hover:text-black hover:border-black shadow-sm" data-cat="Hombre">Hombre</button>
+                <button onclick="filtrar('Decants')" class="tab-btn bg-white px-6 py-2 rounded-full text-[10px] uppercase font-bold tracking-widest text-gray-500 hover:text-black hover:border-black shadow-sm" data-cat="Decants">Decants</button>
+            </div>
+
+            <div id="gridProductos" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 relative">
+                </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-950 text-white mt-24 py-12 px-6 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto text-center animate-fade-in relative z-10">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div class="w-8 h-8 bg-white/10 flex items-center justify-center rounded text-white font-serif italic text-lg">V</div>
+                <span class="text-xl font-serif font-bold tracking-widest uppercase text-white/90">Victory Scents</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-6 font-light">Elegancia sin género. Fragancias originales y premium.</p>
+            <p class="text-sm text-gray-300">Contáctanos por WhatsApp: <a href="https://wa.me/529934319316" target="_blank" class="font-semibold hover:text-green-400 transition duration-300">+52 993 431 9316</a></p>
+        </div>
+    </footer>
+
+    <div id="modalPago" class="fixed inset-0 bg-black/60 hidden backdrop-blur-sm z-[100] flex justify-end">
+        <div class="bg-white h-full w-full max-w-md p-10 flex flex-col shadow-2xl animate-slide-left relative overflow-hidden">
+            <div class="flex justify-between items-center mb-8 relative z-10">
+                <h2 class="text-2xl font-serif text-gray-950">Tu Selección</h2>
+                <button onclick="cerrarCarrito()" class="text-gray-400 hover:text-black font-light text-2xl transition p-1">✕</button>
+            </div>
+            
+            <div id="itemsCarrito" class="space-y-6 flex-grow overflow-y-auto pr-2 no-scrollbar relative z-10">
+                </div>
+            
+            <div class="border-t border-gray-100 pt-8 mt-6 relative z-10">
+                <div class="flex justify-between text-xl font-bold mb-8 text-gray-950">
+                    <span>Total estimado:</span>
+                    <span id="totalPago">$0.00</span>
+                </div>
+                <div class="space-y-4">
+                    <p class="text-[10px] text-center text-gray-500 italic mb-4 font-light leading-relaxed">Te redirigiremos a WhatsApp con tu número para concretar el pago y envío de forma segura.</p>
+                    <button onclick="finalizarCompraWhatsApp()" class="w-full bg-green-600 text-white py-4 rounded-sm text-[10px] font-bold uppercase tracking-[0.2em] flex justify-center items-center gap-3 hover:bg-green-700 transition duration-300 shadow-md shadow-green-900/30">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.181-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.503-2.961-2.617-.087-.114-.708-.941-.708-1.792s.448-1.277.607-1.441c.159-.164.346-.205.462-.205s.231.005.332.009c.107.004.25-.041.391.302.144.352.491 1.207.535 1.296.044.089.073.192.015.308-.059.117-.088.192-.175.293-.087.1-.183.224-.261.302-.087.087-.177.182-.077.354.099.172.441.727.946 1.177.65.58 1.199.76 1.372.846.172.087.273.072.373-.044.1-.117.433-.504.549-.676.117-.172.231-.144.39-.087s1.011.477 1.184.563c.173.087.289.129.332.204.043.075.043.433-.101.838z"/></svg>
+                        Finalizar por WhatsApp
+                    </button>
+                    <button onclick="cerrarCarrito()" class="w-full py-2 rounded-sm text-[9px] text-gray-400 font-bold uppercase tracking-widest hover:text-black transition">Seguir Comprando</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN: TU TELÉFONO YA ESTÁ AGREGADO
+        const TU_TELEFONO = "529934319316";
+
+        // Cargar inventario desde LocalStorage (versión unisex con descripción)
+        let inventario = JSON.parse(localStorage.getItem('victory_scents_final_pro_v2')) || [];
+        let carrito = [];
+        let filtroActual = 'Todos';
+
+        function agregarProducto() {
+            const n = document.getElementById('nombreP').value;
+            const p = document.getElementById('precioP').value;
+            const c = document.getElementById('categoriaP').value;
+            const d = document.getElementById('descP').value;
+            const fl = document.getElementById('fotoLinkP').value;
+
+            if(!n || !p) return alert("Por favor completa el nombre y el precio del perfume.");
+
+            const prod = {
+                id: Date.now(),
+                nombre: n,
+                precio: parseFloat(p),
+                categoria: c,
+                descripcion: d || "Fragancia de alta calidad Victory Scents.", // Valor por defecto
+                img: fl || 'https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=300' // Imagen por defecto
+            };
+
+            inventario.push(prod);
+            localStorage.setItem('victory_scents_final_pro_v2', JSON.stringify(inventario));
+            render();
+            // Limpiar campos del formulario
+            ['nombreP', 'precioP', 'descP', 'fotoLinkP'].forEach(id => document.getElementById(id).value = '');
+        }
+
+        function render() {
+            const container = document.getElementById('gridProductos');
+            const busqueda = document.getElementById('busqueda').value.toLowerCase();
+            container.innerHTML = '';
+            
+            const filtrados = inventario.filter(p => {
+                const matchCat = filtroActual === 'Todos' || p.categoria === filtroActual;
+                const matchBusqueda = p.nombre.toLowerCase().includes(busqueda);
+                return matchCat && matchBusqueda;
+            });
+
+            if (filtrados.length === 0 && busqueda === '') {
+                container.innerHTML = `<div class="md:col-span-2 xl:col-span-3 text-center py-24 text-gray-400 font-light italic text-sm border-2 border-dashed border-gray-200 rounded-lg bg-white/50 animate-fade-in">Pronto tendremos más stock en esta categoría. Agrega productos desde el panel izquierdo.</div>`;
+                return;
+            } else if (filtrados.length === 0) {
+                 container.innerHTML = `<div class="md:col-span-2 xl:col-span-3 text-center py-20 text-gray-400 font-light text-sm bg-white/50 rounded-lg border border-gray-100 animate-fade-in">No se encontraron fragancias que coincidan con tu búsqueda.</div>`;
+                 return;
+            }
+
+            filtrados.forEach(p => {
+                container.innerHTML += `
+                    <div class="group bg-white rounded-xl overflow-hidden transition-all duration-500 hover:shadow-2xl border border-gray-100 flex flex-col shadow-sm animate-fade-in relative z-10">
+                        <div class="h-64 overflow-hidden relative shrink-0">
+                            <img src="${p.img}" alt="${p.nombre}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 grayscale-[10%] group-hover:grayscale-0">
+                            <div class="absolute top-3 left-3 bg-black/80 text-white text-[8px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">${p.categoria}</div>
+                            <button onclick="eliminar(${p.id})" class="absolute top-3 right-3 bg-white/90 p-2 rounded-full opacity-0 group-hover:opacity-100 transition duration-300 hover:bg-black hover:text-white text-xs z-20 shadow-lg">✕</button>
+                            <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition duration-300"></div>
+                        </div>
+                        <div class="p-6 text-center flex flex-col flex-grow">
+                            <h4 class="font-serif text-xl mb-2 text-gray-950 flex-grow">${p.nombre}</h4>
+                            <p class="text-[11px] text-gray-600 mb-4 line-clamp-3 italic font-light leading-relaxed">${p.descripcion}</p>
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
+                                <span class="text-xl font-bold text-gray-900">$${p.precio.toFixed(2)}</span>
+                                <button onclick="alCarrito(${p.id})" class="bg-gray-950 text-white px-5 py-2.5 rounded text-[9px] uppercase font-bold tracking-widest hover:bg-black transition duration-300 shadow-md">Añadir</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function alCarrito(id) {
+            const p = inventario.find(x => x.id === id);
+            if(p) {
+                carrito.push(p);
+                document.getElementById('cartCount').innerText = carrito.length;
+                // Efecto visual en el contador
+                const cart = document.getElementById('cartCount');
+                cart.classList.add('scale-125', 'bg-red-500');
+                setTimeout(() => cart.classList.remove('scale-125', 'bg-red-500'), 300);
+            }
+        }
+
+        function eliminar(id) {
+            if(confirm("¿Estás seguro de eliminar este perfume del stock de Victory Scents? No podrás recuperarlo.")) {
+                inventario = inventario.filter(p => p.id !== id);
+                localStorage.setItem('victory_scents_final_pro_v2', JSON.stringify(inventario));
+                render();
+            }
+        }
+
+        function abrirCarrito() {
+            const lista = document.getElementById('itemsCarrito');
+            const total = document.getElementById('totalPago');
+            lista.innerHTML = '';
+            let suma = 0;
+            
+            if(carrito.length === 0) {
+                lista.innerHTML = `<div class="text-center py-20 text-gray-400 text-sm italic animate-fade-in border border-gray-100 rounded-lg bg-gray-50/50">Tu carrito está vacío</div>`;
+            }
+
+            carrito.forEach((p, index) => {
+                suma += p.precio;
+                lista.innerHTML += `
+                    <div class="flex gap-4 items-center animate-fade-in border-b border-gray-100 pb-4">
+                        <img src="${p.img}" alt="${p.nombre}" class="w-16 h-16 object-cover rounded-lg shadow-inner shrink-0 bg-gray-50">
+                        <div class="flex-grow">
+                            <p class="text-xs font-bold uppercase tracking-tight text-gray-950">${p.nombre}</p>
+                            <p class="text-xs text-gray-500 mt-1">$${p.precio.toFixed(2)}</p>
+                        </div>
+                        <button onclick="quitarCarrito(${index})" class="text-gray-300 hover:text-red-500 transition text-sm p-1">✕</button>
+                    </div>
+                `;
+            });
+            total.innerText = `$${suma.toFixed(2)}`;
+            document.getElementById('modalPago').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden'); // Evitar scroll de fondo
+        }
+
+        function quitarCarrito(index) {
+            carrito.splice(index, 1);
+            document.getElementById('cartCount').innerText = carrito.length;
+            abrirCarrito();
+        }
+
+        function finalizarCompraWhatsApp() {
+            if(carrito.length === 0) return alert("Tu selección está vacía.");
+
+            let msg = "¡Hola Victory Scents! 🏆\nHe seleccionado estas fragancias en la web:\n\n";
+            carrito.forEach((p, i) => msg += `${i+1}. *${p.nombre}* - $${p.precio.toFixed(2)}\n   _Nota: ${p.descripcion}_\n\n`);
+            msg += `*TOTAL ESTIMADO: $${carrito.reduce((s,p)=>s+p.precio,0).toFixed(2)}*\n\n¿Me indican los pasos para coordinar el pago? ¡Gracias!`;
+            
+            // Codificar el mensaje para la URL de WhatsApp
+            const url = `https://wa.me/${TU_TELEFONO}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank');
+        }
+
+        function cerrarCarrito() { 
+            document.getElementById('modalPago').classList.add('hidden'); 
+            document.body.classList.remove('overflow-hidden'); // Reactivar scroll
+        }
+
+        function filtrar(cat) {
+            filtroActual = cat;
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.toggle('active-tab', b.dataset.cat === cat);
+                b.classList.toggle('text-gray-400', b.dataset.cat !== cat);
+            });
+            render();
+        }
+
+        // Carga inicial
+        render();
+    </script>
+</body>
+</html>
